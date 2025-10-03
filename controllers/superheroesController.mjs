@@ -1,3 +1,6 @@
+//Manejos de las Rutas, las solicitudes relacionadas. Es el intermediario entre Express y la lógica de negocio.
+//Es la capa que conecta las rutas de Express con la lógica de tu aplicación.
+
 import {
     obtenerSuperheroePorId,
     buscarSuperheroesPorAtributo,

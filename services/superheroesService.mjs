@@ -1,4 +1,8 @@
-import SuperheroesRepository from '../repository/superheroesRepository.mjs';
+//No debería preocuparse por cómo se guardan los datos (eso es del Repository).
+//Su trabajo es aplicar reglas, validaciones y transformaciones a los datos que obtiene del repositorio antes de devolverlos al controlador.
+// Utiliza el repositorio de superhéroes para acceder a los datos.
+
+import SuperheroesRepository from '../repository/superheroesRepository.mjs'; //El service nunca accede directamente al archivo, siempre usa el repository.
 
 const repository = new SuperheroesRepository();
 
