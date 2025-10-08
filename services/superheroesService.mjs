@@ -16,8 +16,12 @@ export function buscarSuperheroesPorAtributo(atributo, valor){
     return superheroes.filter(hero => String(hero[atributo]).toLowerCase().includes(valor.toLowerCase()));
 };
 
-export function obtenerSuperheroesMayoresDe30(){
+export function obtenerSuperheroesMayoresDe30() {
     const superheroes = repository.obtenerTodos();
-    return superheroes.filter(hero => hero.edad > 30);
 
-};
+    return superheroes.filter(hero => 
+        hero.edad > 30 &&                     //  mayores de 30 años
+        hero.planeta?.toLowerCase() === 'tierra' &&   //  del planeta Tierra
+        Array.isArray(hero.poderes) && hero.poderes.length >= 2  // al menos 2 poderes
+    );
+}
