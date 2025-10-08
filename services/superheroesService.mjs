@@ -17,11 +17,12 @@ export function buscarSuperheroesPorAtributo(atributo, valor){
 };
 
 export function obtenerSuperheroesMayoresDe30() {
-    const superheroes = repository.obtenerTodos();
+  const superheroes = repository.obtenerTodos();
 
-    return superheroes.filter(hero => 
-        hero.edad > 30 &&                     //  mayores de 30 años
-        hero.planeta?.toLowerCase() === 'tierra' &&   //  del planeta Tierra
-        Array.isArray(hero.poderes) && hero.poderes.length >= 2  // al menos 2 poderes
-    );
+  return superheroes.filter(hero =>
+    hero.edad > 30 &&                                  // mayores de 30 años
+    hero.planetaOrigen?.toLowerCase() === 'tierra' &&  // del planeta Tierra
+    Array.isArray(hero.poder) && hero.poder.length >= 2 // con al menos 2 poderes
+  );
 }
+
